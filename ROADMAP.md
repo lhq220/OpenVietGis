@@ -1,14 +1,14 @@
-> **2026-12-06 active `main` baseline (SPEC 084–099 + Open Core AGPL-3.0):** All 16 active specifications ([`specs/README.md`](specs/README.md)) are now source-integrated on `main`, and the project operates under the **AGPL-3.0-or-later Core + Open Core Enterprise modules + Dual-Licensing** model ([`LICENSING.md`](LICENSING.md) · [`CLA.md`](CLA.md)). Older R001–R015 roadmap details below are historical traceability records linked to immutable Git revisions, not release certification.
-
 # OpenVietGIS — Roadmap tổng thể
 
-**Baseline hiện tại:** 2026-12-06 (sau khi gộp xong đợt SPEC 084–099)
+**[Bản phân phối backend](README.vi.md)** tại mốc 42d8cb2 cung cấp máy chủ GIS. Ảnh `web` chuyển tiếp API và trả 404 tại `/`. Web, Desktop và Flutter cần bản ứng dụng riêng. Bảng dưới đây lưu lại tiến độ trước khi tách giao diện. Xem [phạm vi từng bản phân phối](specs/README.md) trước khi chọn ảnh triển khai.
+
+Mốc 06/12/2026 ghi nhận mô hình **AGPL-3.0-or-later Core + Open Core Enterprise modules + Dual-Licensing** ([`LICENSING.md`](LICENSING.md) · [`CLA.md`](CLA.md)). Các mục R001–R015 lưu lịch sử truy vết.
 
 **Định hướng:** [Product](docs/product.md) · **Giấy phép & Open Core:** [LICENSING.md](LICENSING.md)
 
 **Nguyên tắc:** [Constitution](.specify/memory/constitution.md) · [ADR index](docs/adr/README.md) · **Danh mục SPEC:** [specs/README.md](specs/README.md)
 
-## Trạng thái `main` hiện tại (2026-12-06) & Lộ trình v1.0
+## Mốc lịch sử 06/12/2026 và lộ trình v1.0
 
 | Nhóm SPEC | Năng lực đã tích hợp trên `main` | Ghi chú hiện trạng thực tế (không nói quá) |
 | --- | --- | --- |
