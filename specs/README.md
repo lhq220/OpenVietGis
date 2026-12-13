@@ -1,14 +1,20 @@
-# OpenVietGIS active specifications (SPEC 084–099)
+# OpenVietGIS specification index (SPEC 084–103)
 
-**Current `main` baseline (2026-12-06):** 16 active specifications integrated on `main` (foundation + Waves A–D), moving into **Feature Freeze after SPEC 100** (`#209` photogrammetry `georef.json` integration) followed by real-data v1.0 QA.
+**Backend distribution as of [42d8cb2](https://github.com/nguyentrieu210/OpenVietGis/tree/42d8cb201271a98587d03a38dd2e67d5a0589c30).** This repository ships the Rust GIS API, processing engines, PostGIS migrations and MCP services. The [web image](../infra/prod/Dockerfile.web) runs an [API proxy](../infra/prod/nginx.conf). It returns 404 at `/`. The [readiness check](../docs/QUICKSTART.md) at `/api/v1/ops/health/ready` verifies the backend only.
 
-| SPEC | Title / Scope | Status on `main` | Link |
+Use the proxy for OpenViet GIS Server. GIS Workbench requires a separate client serving the map and editing UI. The [last combined source](https://github.com/nguyentrieu210/OpenVietGis/tree/0c49d37605ae85cf94e8fbc891e78a1c77313043) is a historical reference. This distribution excludes the Web, Desktop and Flutter applications. SPEC 084 and 085 remain the architectural requirements for client and server integrations.
+
+## Historical integration record
+
+The following table records work from the combined distribution. Validate each host separately against the intended release.
+
+| SPEC | Title / Scope | Historical status | Link |
 | --- | --- | --- | --- |
-| **084** | Unified Frontend (`apps/frontend`, Web + Desktop, Arco Design & Dockview) | Integrated | [spec.md](084-product-architecture/spec.md) |
+| **084** | Unified Frontend (Web + Desktop, Arco Design & Dockview) | Client excluded from backend distribution | [spec.md](084-product-architecture/spec.md) |
 | **085** | Unified Rust Backend, Local-First Runtime & Identity (Rauthy; 4 candidate Cargo features opt-in) | Integrated | [spec.md](085-native-identity-kanidm/spec.md) |
 | **086** | VN-2000 vector import, export, display and editing end to end | Integrated | [spec.md](086-vn2000-vector/spec.md) |
 | **087** | Production raster and terrain analysis (`ovg-raster-worker`, `ovg-terrain`) | Integrated | [spec.md](087-raster-terrain/spec.md) |
-| **088** | Desktop GIS parity with Web (`apps/desktop`, unified frontend) | Integrated | [spec.md](088-desktop-gis-parity/spec.md) |
+| **088** | Desktop GIS parity with Web (unified frontend) | Both hosts excluded from backend distribution | [spec.md](088-desktop-gis-parity/spec.md) |
 | **089** | Vector analysis toolbox (PostGIS on Web + `ovg-mobile-engine`) | Integrated (Desktop local: 31/31 ops; `reproject` via SPEC 101) | [spec.md](089-vector-analysis/spec.md) |
 | **090** | OGC publishing (OGC API Features, WFS 2.0, WMS 1.3.0; header bearer auth) | Integrated | [spec.md](090-ogc-services/spec.md) |
 | **091** | Wider vector formats on Web and Desktop (`ovg-formats`) | Integrated | [spec.md](091-formats/spec.md) |
@@ -20,12 +26,13 @@
 | **097** | Photogrammetry deliverables (COG DSM/DTM/ortho, contours, LAS 1.4/LAZ/PLY) | Integrated | [spec.md](097-photo-products/spec.md) |
 | **098** | Flycam textured 3D model (mesh, texture, OBJ/GLB/3D Tiles, Desktop view) | Integrated | [spec.md](098-photo-mesh/spec.md) |
 | **099** | Metashape-style photogrammetry processing report (PDF + JSON) | Integrated (end-to-end `georef.json` wiring in SPEC 100) | [spec.md](099-photo-report/spec.md) |
+| **100** | Downstream use of optimized camera results | Desktop integration recorded before the backend split | [spec.md](100-photo-georef-integration/spec.md) |
 | **101** | Desktop Reproject Layer with QGIS semantics (per-layer storage CRS, ADR-016) | Integrated 2026-12-07 (`#224`, `#229`; SC-008 met at `93af4091`) — an owner-approved exception to the 2026-12-06 scope lock | [spec.md](101-desktop-reproject-layer/spec.md) |
 | **102** | CAD ↔ GIS cross-reference, read-only (CAD in GIS, GIS and raster in CAD, side-by-side panes; no writeback) | Owner-approved 2026-12-07; integration candidate, not release-qualified | [spec.md](102-cad-gis-cross-reference/spec.md) |
 
-> **Honest qualification boundaries:** Source integration on `main` is not production certification. Desktop local processing exposes 31/31 vector ops (Reproject stores a new layer in the target CRS, SPEC 101; SC-008 on the Windows runner: 200 000 parcels in 20.9 s, +7 MiB, tiles 1.16x WGS 84); COLMAP photogrammetry execution targets Linux with NVIDIA GPU; `desktop-auth-candidate`, `mobile-auth-candidate`, `spec085-rebase-candidate`, `e11-candidate`, and `mlt-tiles-candidate` remain opt-in Cargo features in `infra/rust-platform/Dockerfile.api-rust`.
+> The combined Desktop source exposed 31/31 vector operations. SPEC 101 recorded SC-008 on Windows at 200 000 parcels in 20.9 s, +7 MiB, tiles 1.16x WGS 84. COLMAP targeted Linux with an NVIDIA GPU. Confirm enabled features in the chosen release of `infra/rust-platform/Dockerfile.api-rust` and qualify client applications independently.
 
-## Candidate specifications (not on `main`)
+## Candidate specifications
 
 | SPEC | Title / Scope | Status | Link |
 | --- | --- | --- | --- |
